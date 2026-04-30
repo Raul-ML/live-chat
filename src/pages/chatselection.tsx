@@ -18,6 +18,7 @@ export const Chatselection = () => {
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [joinShortId, setJoinShortId] = useState('');
   const [joinError, setJoinError] = useState<string | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   function handleLogout() {
@@ -45,11 +46,12 @@ export const Chatselection = () => {
 
   async function handleCreateRoom() {
     setLoading(true);
+    setCreateError(null);
     try {
       const room = await createRoom('Private Room', token);
       navigate(`/chat/${room.short_id}`);
     } catch (err: any) {
-      console.error(err);
+      setCreateError(err.message ?? 'No se pudo crear la sala');
     } finally {
       setLoading(false);
     }
@@ -100,6 +102,7 @@ export const Chatselection = () => {
             <Button onClick={handleCreateRoom} disabled={loading}>Create Chatroom</Button>
             <Button onClick={() => { setShowJoinModal(true); setJoinError(null); }}>Join Chatroom</Button>
           </div>
+          {createError && <p className={styles.miss_alert_text}>{createError}</p>}
         </div>
       </div>
 
