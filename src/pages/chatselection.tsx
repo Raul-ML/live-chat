@@ -11,6 +11,9 @@ export const Chatselection = () => {
   const token = getToken()!;
 
   const rooms = useLobbySocket(token);
+  const loaded = rooms.length > 0;
+
+  const PLACEHOLDER_ROOMS = ['Public Room 1', 'Public Room 2', 'Public Room 3'];
 
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [joinShortId, setJoinShortId] = useState('');
@@ -64,21 +67,32 @@ export const Chatselection = () => {
 
           <h3 className={styles.public_title}>Public</h3>
           <div className={styles.rooms_list}>
-            {rooms.map((room) => {
-              const full = room.online >= room.max_users;
-              return (
-                <div key={room.short_id} className={styles.room_row}>
-                  <span />
-                  <Button onClick={() => handleJoinPublic(room.short_id)} disabled={full}>
-                    {room.name}
-                  </Button>
-                  <div className={styles.room_count}>
-                    <span>{room.online}/{room.max_users}</span>
-                    <img src="/person-icon.png" alt="users" />
+            {!loaded
+              ? PLACEHOLDER_ROOMS.map((name) => (
+                  <div key={name} className={styles.room_row}>
+                    <span />
+                    <Button disabled>{name}</Button>
+                    <div className={styles.room_count}>
+                      <span>-/-</span>
+                      <img src="/person-icon.png" alt="users" />
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                ))
+              : rooms.map((room) => {
+                  const full = room.online >= room.max_users;
+                  return (
+                    <div key={room.short_id} className={styles.room_row}>
+                      <span />
+                      <Button onClick={() => handleJoinPublic(room.short_id)} disabled={full}>
+                        {room.name}
+                      </Button>
+                      <div className={styles.room_count}>
+                        <span>{room.online}/{room.max_users}</span>
+                        <img src="/person-icon.png" alt="users" />
+                      </div>
+                    </div>
+                  );
+                })}
           </div>
 
           <h3 className={styles.private_title}>Private</h3>
