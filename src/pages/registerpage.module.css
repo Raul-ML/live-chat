@@ -1,0 +1,117 @@
+.registerpage_body {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(to bottom, var(--color-light), var(--color-dark));
+  padding-top: 18vh;
+  padding-bottom: 4vh;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 5vh;
+  color: rgba(0, 60, 75, 0.9);
+  margin-bottom: 3vh;
+}
+
+.form_register {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+  width: 38vh;
+}
+
+.username_form,
+.email_form,
+.password_form,
+.password_form_repeat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vh;
+  width: 100%;
+}
+
+label {
+  font-size: 2vh;
+  font-weight: bold;
+  color: rgba(0, 60, 75, 0.85);
+  width: 30vh;
+  align-self: center;
+  padding-left: 1.5vh;
+}
+
+.username_input,
+.email_input,
+.password_input,
+.password_input_repeat {
+  font-size: 2vh;
+  padding: 0 2vh;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  height: 5vh;
+  width: 30vh;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.username_input:focus,
+.email_input:focus,
+.password_input:focus,
+.password_input_repeat:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(39, 160, 176, 0.25);
+}
+
+.register_button {
+  margin-top: 1vh;
+  width: 22vh;
+  height: 5.5vh;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: bold;
+  font-size: 2.4vh;
+  font-family: 'McLaren', sans-serif;
+  cursor: pointer;
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.register_button:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+.register_button:active {
+  transform: scale(0.97);
+}
+
+.error {
+  color: var(--color-error);
+  font-size: 1.8vh;
+  font-weight: bold;
+  text-align: center;
+}
+
+.login_container {
+  display: flex;
+  align-items: center;
+  gap: 1.5vh;
+  margin-top: 3vh;
+}
+
+.login_text {
+  color: rgba(0, 60, 75, 0.8);
+  font-size: 2vh;
+}
+
+.login_link {
+  color: rgba(0, 60, 75, 0.95);
+  font-size: 2vh;
+  font-weight: bold;
+  text-underline-offset: 0.3vh;
+}

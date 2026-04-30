@@ -1,0 +1,34 @@
+.button {
+  border-radius: var(--radius-pill);
+  border: solid 2px rgba(255, 255, 255, 0.5);
+  font-weight: bold;
+  font-size: 2.2vh;
+  height: 6vh;
+  width: 26vh;
+  font-family: 'McLaren', sans-serif;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: transform var(--transition), filter var(--transition), opacity var(--transition);
+}
+
+.button:hover:not(:disabled) {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.default {
+  background-color: var(--color-primary-mid);
+}
+
+.alt {
+  background-color: var(--color-light);
+}

@@ -1,0 +1,208 @@
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(1vh); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat {
+  background-color: rgba(114, 232, 222, 0.08);
+  min-height: 100vh;
+}
+
+.chat_body {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* --- Room info bar --- */
+.room_info_bar {
+  position: fixed;
+  top: 15vh;
+  right: 3vw;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  z-index: 50;
+}
+
+.room_id_chip {
+  margin: 0;
+  padding: 0.6vh 1.8vh;
+  background: rgba(39, 160, 176, 0.15);
+  border: 1px solid rgba(39, 160, 176, 0.3);
+  border-radius: var(--radius-pill);
+  color: var(--color-primary);
+  font-size: 2vh;
+  font-weight: bold;
+  font-family: 'McLaren', sans-serif;
+}
+
+.room_users_chip {
+  margin: 0;
+  padding: 0.5vh 1.4vh;
+  background: rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-pill);
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 1.8vh;
+  font-weight: bold;
+  font-family: 'McLaren', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.5vh;
+}
+
+.room_users_chip img {
+  width: 1.8vh;
+  height: 1.8vh;
+  opacity: 0.6;
+}
+
+/* --- Back button --- */
+.back_button {
+  position: fixed;
+  left: 3vw;
+  top: 15vh;
+  height: 5vh;
+  padding: 0 2vh;
+  background-color: var(--color-primary-mid);
+  color: rgba(0, 0, 0, 0.7);
+  border-radius: var(--radius-pill);
+  border: solid 1px rgba(255, 255, 255, 0.2);
+  font-weight: bold;
+  font-size: 1.8vh;
+  font-family: 'McLaren', sans-serif;
+  cursor: pointer;
+  z-index: 150;
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.back_button:hover {
+  transform: scale(1.04);
+  filter: brightness(1.1);
+}
+
+/* --- Messages area --- */
+.messages_container {
+  flex-grow: 1;
+  width: 92vw;
+  margin-top: 22vh;
+  margin-bottom: 13vh;
+  display: flex;
+  flex-direction: column;
+  font-size: max(14px, 2vh);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 0 1vh;
+}
+
+@media (width >= 768px) {
+  .messages_container {
+    width: 75vw;
+  }
+}
+
+/* Message wrapper — controls side alignment */
+.message_wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.message_wrapper.own {
+  align-items: flex-end;
+}
+
+/* Username label */
+.user_msg {
+  color: rgba(0, 0, 0, 0.55);
+  font-weight: bold;
+  padding-left: 2vh;
+  padding-top: 1.5vh;
+  font-size: max(12px, 1.7vh);
+  margin: 0;
+}
+
+/* Message bubble */
+.message {
+  padding: 1.2vh 1.8vh;
+  border-radius: 2vh;
+  margin-bottom: 0.5vh;
+  margin-left: 1.5vh;
+  margin-right: 1.5vh;
+  width: fit-content;
+  max-width: 75%;
+  word-wrap: break-word;
+  background-color: rgb(209, 247, 237);
+  animation: msgIn 0.18s ease both;
+  line-height: 1.4;
+}
+
+.message.user {
+  background-color: #e3f2fd;
+}
+
+/* --- Send form --- */
+.form_send_msg {
+  position: fixed;
+  bottom: 3vh;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  width: 92vw;
+}
+
+@media (width >= 768px) {
+  .form_send_msg {
+    width: 75vw;
+  }
+}
+
+.input_send_msg {
+  flex-grow: 1;
+  height: max(44px, 6.5vh);
+  border-radius: 2vh;
+  padding: 1.5vh 2vh;
+  overflow-y: auto;
+  resize: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: max(14px, 2vh);
+  font-family: 'McLaren', sans-serif;
+  border: 2px solid rgba(39, 160, 176, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.input_send_msg:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(39, 160, 176, 0.2);
+}
+
+.button_send_msg {
+  flex-shrink: 0;
+  width: max(44px, 6.5vh);
+  height: max(44px, 6.5vh);
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+}
+
+.button_send_msg:hover {
+  transform: scale(1.1);
+}
+
+.img_send_msg {
+  width: max(38px, 6vh);
+  height: max(38px, 6vh);
+  object-fit: contain;
+}
