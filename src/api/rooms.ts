@@ -1,5 +1,13 @@
 import { API_URL } from '../lib/env';
 
+async function parseJson(response: Response) {
+  try {
+    return await response.json();
+  } catch {
+    throw { message: 'Error de conexión con el servidor' };
+  }
+}
+
 export interface Room {
   id: number;
   name: string;
@@ -24,41 +32,61 @@ export interface RoomData {
 }
 
 export async function getPublicRooms(): Promise<Room[]> {
-  const response = await fetch(`${API_URL}/rooms`);
-  const data = await response.json();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/rooms`);
+  } catch {
+    throw { message: 'No se pudo conectar con el servidor' };
+  }
+  const data = await parseJson(response);
   if (!response.ok) throw data;
   return data;
 }
 
 export async function getRoomData(shortId: string, token: string): Promise<RoomData> {
-  const response = await fetch(`${API_URL}/rooms/${shortId}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  const data = await response.json();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/rooms/${shortId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch {
+    throw { message: 'No se pudo conectar con el servidor' };
+  }
+  const data = await parseJson(response);
   if (!response.ok) throw data;
   return data;
 }
 
 export async function createRoom(name: string, token: string): Promise<Room> {
-  const response = await fetch(`${API_URL}/rooms`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({ name }),
-  });
-  const data = await response.json();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/rooms`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ name }),
+    });
+  } catch {
+    throw { message: 'No se pudo conectar con el servidor' };
+  }
+  const data = await parseJson(response);
   if (!response.ok) throw data;
   return data;
 }
 
 export async function joinRoomByShortId(shortId: string, token: string): Promise<RoomData> {
-  const response = await fetch(`${API_URL}/rooms/join/${shortId}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  const data = await response.json();
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/rooms/join/${shortId}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  } catch {
+    throw { message: 'No se pudo conectar con el servidor' };
+  }
+  const data = await parseJson(response);
   if (!response.ok) throw data;
   return data;
 }
